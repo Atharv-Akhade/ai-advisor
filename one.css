@@ -1,0 +1,679 @@
+/* === Dark Futuristic Neon Theme === */
+:root {
+  --bg1: #0f2027;       /* Deep navy */
+  --bg2: #203a43;       /* Teal-dark mix */
+  --bg3: #2c5364;       /* Blue-grey */
+  
+  --glass-bg: rgba(18, 25, 35, 0.65); 
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --text: #eaf3ff;
+  --muted: #8fa6c3;
+
+  --accent1: #00f5a0;   /* Neon green */
+  --accent2: #00d9f5;   /* Neon cyan */
+  --accent3: #0078ff;   /* Electric blue */
+
+  --radius: 18px;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  --ring: 0 0 0 3px rgba(0, 245, 160, 0.35);
+}
+
+/* === Reset === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* === Header === */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: url("https://marketplace.canva.com/EAGVlc0r3lc/2/0/1600w/canva-black-modern-car-auto-services-logo-2c5P0-oevTs.jpg") no-repeat center center; /* your file path */
+  background-size: cover; /* makes image fit nicely */
+  box-shadow: var(--shadow);
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.btn {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+}
+.btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* === Layout Grid === */
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr; /* Left slightly wider */
+  gap: 32px;
+  padding: 40px 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Glass Cards === */
+.card {
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+.card .head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card .body {
+  padding: 24px;
+}
+.pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+
+/* === Form & Fields === */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+input, select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+input:focus, select:focus {
+  box-shadow: var(--ring);
+  border-color: var(--accent1);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* === Car Grid === */
+.car-grid-wrapper {
+  position: relative;
+}
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--glass-bg);
+  border: none;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 1.4rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.scroll-btn:hover {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+}
+.scroll-btn.left { left: -10px; }
+.scroll-btn.right { right: -10px; }
+
+.car-grid {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 16px 0;
+  scroll-behavior: smooth;
+}
+.car-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.car-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  border-radius: 10px;
+}
+
+/* === Car Cards === */
+.car-card {
+  flex: 0 0 250px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.06);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.4);
+}
+.car-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+.car-card h4 {
+  margin: 12px 12px 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.tag {
+  display: inline-block;
+  margin: 4px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.pick-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.25s;
+  backdrop-filter: blur(8px);
+}
+.pick-btn.active, .pick-btn:hover {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  border: none;
+}
+
+/* === Comparison Section === */
+.weights {
+  display: grid;
+  gap: 18px;
+}
+.w-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 40px;
+  gap: 12px;
+  align-items: center;
+}
+input[type="range"] {
+  accent-color: var(--accent2);
+  cursor: pointer;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.suggest {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+
+.lightbox-img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+/* === Search Button Styling === */
+#searchBtn {
+  background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+  color: #fff;
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(0, 217, 245, 0.45);
+  transition: all 0.3s ease;
+  margin-left: 8px; /* keeps spacing from input */
+}
+
+#searchBtn:hover {
+  transform: scale(1.07) translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 217, 245, 0.55);
+  filter: brightness(1.15);
+}
+
+#searchBtn:active {
+  transform: scale(0.95) translateY(1px);
+  box-shadow: 0 4px 12px rgba(0, 217, 245, 0.4);
+}
+/* === Align Fuel + Budget in one row === */
+.filters-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.filters-row .field {
+  flex: 1; /* makes both take equal width */
+}
+
+/* === Adjust Car Grid Wrapper === */
+.car-grid-wrapper {
+  position: relative;
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.car-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 12px;
+  scroll-behavior: smooth;
+}
+
+.car-card {
+  flex: 0 0 280px;  /* slightly wider cards */
+  max-width: 280px;
+}
+.filters-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.filters-row .field {
+  flex: 1; /* equal width */
+}
+.car-card img {
+  width: 100%;
+  height: 200px;              /* fixed height for all */
+  object-fit: cover;          /* crop instead of stretch */
+  border-radius: 16px 16px 0 0;
+  display: block;
+}
+.suggest-img {
+  max-width: 250px;   /* adjust as per layout */
+  max-height: 180px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.suggest-img:hover {
+  transform: scale(1.05);
+}
+
+/* === Fix Select Dropdown Styling === */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: 0.25s;
+}
+
+select:focus {
+  border-color: var(--accent1);
+  box-shadow: var(--ring);
+}
+
+/* Style dropdown options */
+select option {
+  background: var(--bg2);
+  color: var(--text);
+  padding: 12px;
+  border: none;
+}
+
+/* Hover effect for options */
+select option:hover {
+  background: var(--accent3);
+  color: #fff;
+}
+
+footer {
+  background-color: #1f2a36; /* Dark background for contrast */
+  color: #fff; /* White text */
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer a {
+  color: #fff; /* White links */
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #ff9800; /* Highlight on hover */
+}
+
+footer p {
+  display: inline; /* Make paragraph inline to align with links */
+  margin: 0 8px;
+}
+
+footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 20px 10px;
+  font-family: sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  font-size: 0.9em;
+  color: #ccc;
+  margin-top: 10px;
+}
+.social-icons img {
+  width: 30px;   /* Set desired width */
+  height: 30px;  /* Set desired height */
+  object-fit: contain; /* Keeps aspect ratio */
+  transition: transform 0.3s;
+}
+
+/* Modal container (hidden by default) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Sit on top of the page */
+  z-index: 1000; /* Make sure it’s on top */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0,0,0,0.5); /* Semi-transparent background */
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto; /* 10% from top, centered horizontally */
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  max-width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Close button */
+.modal-content .close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  color: #aaa;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content .close:hover {
+  color: #000;
+}
+
+/* Optional: input fields and button styling */
+#authForm input {
+  width: 100%;
+  padding: 8px 10px;
+  margin: 5px 0 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#authBtn {
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#authBtn:hover {
+  background-color: #45a049;
+}
+
+/* Simple fade-in animation */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+/* Buy button style */
+.buy-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg,#00f5a0,#00d9f5);
+  color: #012426;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s;
+}
+.buy-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,217,245,0.15); }
+.suggest-img { cursor: pointer; }
+.remove-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #e60000;
+}
+.role-bar {
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+
+
+  
+/* --- Buy Now Button --- */
+.btn-buy {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00f5a0, #00d9f5);
+  color: #000;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 245, 160, 0.5);
+}
+
+/* --- Remove Button (❌) --- */
+.remove-btn {
+  background: #197548;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.remove-btn:hover {
+  background: #38c2c7;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(230,0,0,0.5);
+}
+
+/* Optional: Align buttons horizontally nicely inside catalog item */
+.catalog-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: rgba(255,255,255,0.02);
+  padding: 10px;
+  border-radius: 10px;
+  justify-content: space-between;
+}
+
+.catalog-item div {
+  flex: 1;
+}
